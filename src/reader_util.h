@@ -99,18 +99,6 @@ namespace ReaderUtil {
 	std::string Recode(const std::string& str_to_encode, const std::string& source_encoding);
 
 	/**
-	 * Converts a string between encodings.
-	 *
-	 * @param str_to_encode the string to convert.
-	 * @param src_enc the source encoding.
-	 * @param dst_enc the destination encoding.
-	 * @return the recoded string.
-	 */
-	std::string Recode(const std::string& str_to_encode,
-					   const std::string& src_enc,
-					   const std::string& dst_enc);
-
-	/**
 	 * Converts a UTF-8 string to lowercase and then decomposes it.
 	 * 
 	 * @param str the string to normalize.

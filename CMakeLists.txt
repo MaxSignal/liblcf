@@ -4,7 +4,7 @@ cmake_policy(SET CMP0048 NEW)
 project(liblcf VERSION 0.6.1 LANGUAGES CXX)
 
 option(BUILD_SHARED_LIBS "Build shared library, disable for building the static library" ON)
-option(DISABLE_ICU "Disable ICU encoding detection (fallback to iconv, not recommended)" OFF)
+option(DISABLE_ICU "ICU encoding handling (when disabled only windows-1252 is supported, default: OFF)" OFF)
 option(DISABLE_XML "Disable XML reading support (expat)" OFF)
 option(DISABLE_UPDATE_MIMEDB "Do not run update-mime-database after install" OFF)
 
@@ -246,11 +246,8 @@ set_property(TARGET lcf PROPERTY DEBUG_POSTFIX "${CMAKE_DEBUG_POSTFIX}")
 # Export symbols for DLL
 set_property(TARGET lcf PROPERTY WINDOWS_EXPORT_ALL_SYMBOLS ON)
 
-# icu or fallback to iconv
-if(DISABLE_ICU)
-	find_package(Iconv REQUIRED)
-	target_link_libraries(lcf Iconv::Iconv)
-else()
+# icu
+if(NOT DISABLE_ICU)
 	find_package(ICU COMPONENTS i18n uc data REQUIRED)
 	target_link_libraries(lcf ICU::i18n ICU::uc ICU::data)
 	target_compile_definitions(lcf PRIVATE LCF_SUPPORT_ICU=1)
