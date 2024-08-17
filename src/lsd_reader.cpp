@@ -9,7 +9,18 @@
 
 #include <cmath>
 #include <fstream>
-#include <cerrno>
+#ifndef UNDER_CE
+	#include <cerrno>
+#else
+	#ifndef NO_ERRNO
+		#define NO_ERRNO
+		extern int errno;
+	#endif
+	#ifndef NO_STRERROR
+		#define NO_STRERROR
+		char* strerror(int a) {return "";};
+	#endif
+#endif
 #include <cstring>
 
 #include "lsd_reader.h"
