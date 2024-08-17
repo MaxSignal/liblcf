@@ -12,6 +12,10 @@
 #include <vector>
 #include <string>
 
+#if LCF_SUPPORT_ICU
+class UConverter;
+#endif
+
 class Encoder {
 	public:
 		explicit Encoder(std::string encoding);
@@ -28,12 +32,21 @@ class Encoder {
 
 		const std::string& GetEncoding() const;
 	private:
+#if LCF_SUPPORT_ICU
 		void Init();
 		void Reset();
-		void Convert(std::string& str, void* conv_dst, void* conv_src);
-	private:
-		void* _conv_storage = nullptr;
-		void* _conv_runtime = nullptr;
+		void Convert(std::string& str, UConverter* conv_dst, UConverter* conv_src);
+
+		UConverter* _conv_storage = nullptr;
+		UConverter* _conv_runtime = nullptr;
+#else
+		void Init();
+		void Reset() {}
+		void Convert(std::string& str, int conv_dst, int conv_src);
+
+		int _conv_storage = 0;
+		int _conv_runtime = 0;
+#endif
 		std::vector<char> _buffer;
 		std::string _encoding;
 };
