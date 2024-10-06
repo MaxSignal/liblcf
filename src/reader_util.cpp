@@ -264,7 +264,7 @@ std::string ReaderUtil::GetLocaleEncoding() {
 }
 
 std::string ReaderUtil::Recode(const std::string& str_to_encode, const std::string& source_encoding) {
-	lcf::Encoder enc(source_encoding);
+	Encoder enc(source_encoding);
 	std::string out = str_to_encode;
 	enc.Encode(out);
 	
