@@ -24,6 +24,10 @@
 #   include <locale>
 #endif
 
+#ifdef UNDER_CE
+#include <wincehelper.h>
+#endif
+
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>

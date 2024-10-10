@@ -36,11 +36,13 @@ liblcf_la_CXXFLAGS = \
 	$(AM_CXXFLAGS) \
 	$(INIH_CFLAGS) \
 	$(EXPAT_CFLAGS) \
-	$(ICU_CFLAGS)
+	$(ICU_CFLAGS) \
+	$(WINCE_HELPER_CFLAGS)
 liblcf_la_LIBADD = \
 	$(INIH_LIBS) \
 	$(EXPAT_LIBS) \
-	$(ICU_LIBS)
+	$(ICU_LIBS) \
+	$(WINCE_HELPER_LIBS)
 liblcf_la_LDFLAGS = \
 	$(AM_LDFLAGS) \
 	-no-undefined

@@ -8,7 +8,18 @@
  */
 
 #include <fstream>
-#include <cerrno>
+#ifndef UNDER_CE
+	#include <cerrno>
+#else
+	#ifndef NO_ERRNO
+		#define NO_ERRNO
+		extern int errno;
+	#endif
+	#ifndef NO_STRERROR
+		#define NO_STRERROR
+		extern char* strerror(int a);
+	#endif
+#endif
 #include <cstring>
 
 #include "lcf/ldb/reader.h"
